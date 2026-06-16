@@ -1,0 +1,587 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu | Desi Swad - Authentic Punjabi Cuisine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #171307;
+            color: #ebe2cd;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .royal-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .royal-divider::after {
+            content: '◆';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #C9A84C;
+            font-size: 0.75rem;
+            background: #171307;
+            padding: 0 10px;
+        }
+
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: 0.5s;
+            pointer-events: none;
+        }
+
+        .shimmer-btn:hover::after {
+            left: 100%;
+            top: 100%;
+        }
+
+        .menu-card {
+            background: #0D1336;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .menu-card:hover {
+            box-shadow: 0px 0px 20px rgba(201, 168, 76, 0.15);
+            border-color: rgba(201, 168, 76, 0.4);
+        }
+
+        .texture-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("https://www.transparenttextures.com/patterns/dark-leather.png");
+            z-index: 50;
+        }
+
+        .tab-active {
+            background-color: #C9A84C;
+            color: #0A0F2C;
+        }
+
+        [data-tab-content] {
+            display: none;
+        }
+
+        [data-tab-content].active {
+            display: block;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "rich-gold": "#C9A84C",
+                    "deep-navy": "#0A0F2C",
+                    "surface-dark": "#0D1336",
+                    "primary": "#e6c364",
+                    "primary-variant": "#C9A84C",
+                    "on-surface": "#ebe2cd",
+                    "on-surface-variant": "#d0c5b2",
+                    "gold-glow": "rgba(201, 168, 76, 0.15)",
+                    "background": "#171307",
+                    "cream-white": "#F5ECD7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "section-padding": "120px",
+                    "container-max": "1200px",
+                    "stack-sm": "8px",
+                    "margin-mobile": "20px",
+                    "stack-lg": "64px",
+                    "stack-md": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["EB Garamond"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["EB Garamond"]
+            },
+            "fontSize": {
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="font-body-md text-on-surface selection:bg-rich-gold selection:text-deep-navy">
+<div class="texture-overlay"></div>
+<!-- Navigation -->
+<nav class="docked full-width top-0 sticky z-40 bg-deep-navy border-b border-rich-gold/10 shadow-lg shadow-gold-glow">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-section-padding max-w-container-max mx-auto h-20">
+<a class="flex items-center gap-3 hover:opacity-80 transition-opacity" href="index.html"><img src="https://lh3.googleusercontent.com/aida/AP1WRLsVFoK8O6V2p9XdOQChmeGsje1CwQRLTyk3iT7Y24eTvvkplr1htBtiUYXeVD8B1pwlt2GusjjxKoqvvYp3q9Z9GOgtbuRp4TDBwd7vJwAkv2VNPt_Fq-QSG8xESLBKSIOy77Rrb48Yvew8cMwkBCayCyicqpBN7zqFkPNpkimx4PkATAfwdsvvLbx3QP3HYslo-gUs2TZjFMZJoKOzyIk06qxDDAAn8YpqAUlvIHHs4XTbyyyERlQ4jqOg" alt="Desi Swad Logo" class="h-10 w-auto"/><span class="text-headline-md font-headline-md text-primary tracking-tight">Desi Swad</span></a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300" href="index.html">Home</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md" href="menu.html">Menu</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300" href="about.html">About</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300" href="order.html">Order Now</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300" href="contact.html">Contact</a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[400px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-deep-navy/80 via-transparent to-background"></div>
+<div class="relative z-10 text-center px-margin-mobile max-w-3xl">
+<h1 class="font-headline-lg text-headline-lg mb-4 tracking-tight">Our Menu</h1>
+<div class="royal-divider w-24 mx-auto"></div>
+<p class="font-body-md text-body-lg text-on-surface-variant mt-4 italic">
+                    Made fresh daily. Punjabi soul on every plate.
+                </p>
+</div>
+</section>
+<!-- Menu Navigation Tabs -->
+<section class="sticky top-20 z-30 bg-background/95 backdrop-blur-md py-6 border-b border-rich-gold/5">
+<div class="max-w-container-max mx-auto px-margin-mobile flex flex-wrap justify-center gap-3">
+<button class="tab-btn px-6 py-2 rounded-full border border-rich-gold/30 text-rich-gold font-label-md tab-active transition-all duration-300" onclick="switchTab('veg-starters', this)">VEG STARTERS</button>
+<button class="tab-btn px-6 py-2 rounded-full border border-rich-gold/30 text-rich-gold font-label-md hover:bg-rich-gold/10 transition-all duration-300" onclick="switchTab('non-veg-starters', this)">NON-VEG STARTERS</button>
+<button class="tab-btn px-6 py-2 rounded-full border border-rich-gold/30 text-rich-gold font-label-md hover:bg-rich-gold/10 transition-all duration-300" onclick="switchTab('veg-curries', this)">VEG CURRIES</button>
+<button class="tab-btn px-6 py-2 rounded-full border border-rich-gold/30 text-rich-gold font-label-md hover:bg-rich-gold/10 transition-all duration-300" onclick="switchTab('non-veg-curries', this)">NON-VEG CURRIES</button>
+<button class="tab-btn px-6 py-2 rounded-full border border-rich-gold/30 text-rich-gold font-label-md hover:bg-rich-gold/10 transition-all duration-300" onclick="switchTab('biryani-rice', this)">BIRYANI &amp; RICE</button>
+<button class="tab-btn px-6 py-2 rounded-full border border-rich-gold/30 text-rich-gold font-label-md hover:bg-rich-gold/10 transition-all duration-300" onclick="switchTab('breads', this)">BREADS</button>
+<button class="tab-btn px-6 py-2 rounded-full border border-rich-gold/30 text-rich-gold font-label-md hover:bg-rich-gold/10 transition-all duration-300" onclick="switchTab('pizza-burgers', this)">PIZZA &amp; BURGERS</button>
+<button class="tab-btn px-6 py-2 rounded-full border border-rich-gold/30 text-rich-gold font-label-md hover:bg-rich-gold/10 transition-all duration-300" onclick="switchTab('sides-drinks', this)">SIDES &amp; DRINKS</button>
+</div>
+</section>
+<!-- Menu Content -->
+<section class="py-16 max-w-container-max mx-auto px-margin-mobile">
+
+<!-- helper macro: each item is just name + price + optional desc -->
+
+<!-- VEG STARTERS -->
+<div class="active" data-tab-content="" id="veg-starters">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chilli Paneer</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£7.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Paneer Coriander</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£7.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Paneer Tikka Sizzler</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£7.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Paneer Shashlik</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£7.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Veg Manchurian</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£5.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chilli Mushroom</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£5.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Papdi Chaat</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£5.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Samosa Chaat</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£5.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Aloo Tikki Chaat</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£5.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Cholle Bhature</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£6.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Fried Momos</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Plain Mogo</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£3.49</span></div><p class="text-on-surface-variant text-sm leading-relaxed">Crispy fried cassava chips.</p></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Masala Mogo</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.49</span></div><p class="text-on-surface-variant text-sm leading-relaxed">Cassava with onion and peppers.</p></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Veg Spring Roll</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£3.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Crispy Potato Bhajia</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£5.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Paneer Pakora</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£5.49 / £11.00</span></div><p class="text-on-surface-variant text-sm leading-relaxed">Half / Full.</p></div>
+</div>
+</div>
+
+<!-- NON-VEG STARTERS -->
+<div data-tab-content="" id="non-veg-starters">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chicken Kebab</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£5.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chicken Coriander</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chicken Manchurian</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chicken Tikka Sizzler</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£7.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Tandoori Chicken Half</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Tandoori Chicken Full</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chilli Chicken</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Malai Tikka</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£7.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Tandoori Wings</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Afghani Chicken</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Lamb Kebab</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£10.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Lamb Chops</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£9.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Lamb Chilli Pepper</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Amritsari Fish Pakora</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£10.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Fish Kolhapuri</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£10.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Fish Masala</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£11.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">King Prawn Masala</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Tandoori Fish</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chilli Fish</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Hyderabadi Fish Tikka</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Mayapuri</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£10.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group col-span-1 md:col-span-2 lg:col-span-1"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Mix Grill</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£15.99</span></div><p class="text-on-surface-variant text-sm leading-relaxed">Lamb chops, chicken tikka, chicken kebab, lamb kebab, wings and 1 naan.</p></div>
+<div class="menu-card p-6 rounded-lg group col-span-1 md:col-span-2 lg:col-span-2"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Spl. Desi Swad Mix Grill</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£39.99</span></div><p class="text-on-surface-variant text-sm leading-relaxed">Lamb chops, chicken tikka, lamb kebab, tandoori wings, 1 garlic naan and chicken tandoori.</p><div class="mt-3"><span class="bg-rich-gold/20 text-rich-gold text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-widest">⭐ Signature</span></div></div>
+</div>
+</div>
+
+<!-- VEG CURRIES -->
+<div data-tab-content="" id="veg-curries">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Daal Makhni</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£7.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Tadka Daal</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Mix Veg</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£7.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Shahi Paneer</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Matar Paneer</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£7.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Palak Paneer</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Paneer Karahi</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Paneer Butter Masala</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chana Masala</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£7.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Vegetable Kolhapuri</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Egg Curry</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£7.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Makhani Saag</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£7.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Saag Aloo</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Bombay Aloo</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Malai Kofta</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£10.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Zeera Aloo</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£6.49</span></div></div>
+</div>
+</div>
+
+<!-- NON-VEG CURRIES -->
+<div data-tab-content="" id="non-veg-curries">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chicken Curry</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chicken Karahi</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chicken Tikka Masala</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Butter Chicken</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£9.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Saag Chicken</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£9.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chicken Jalfrezi</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Methi Chicken</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£8.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Dhaba Chicken</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£11.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Lamb Curry</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£9.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Lamb Karahi</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£9.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Lamb Rogan Josh</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£9.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Lamb Jalfrezi</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£9.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Lamb Boona</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£9.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Lamb Keema</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£9.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Dhaba Lamb</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£12.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Fish Curry</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£11.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Prawn Karahi</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£12.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Magaz</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£11.99</span></div></div>
+</div>
+</div>
+
+<!-- BIRYANI & RICE -->
+<div data-tab-content="" id="biryani-rice">
+<div class="space-y-12">
+<div>
+<h4 class="font-headline-md text-primary text-xl mb-6 flex items-center gap-2"><span class="material-symbols-outlined">rice_bowl</span> Biryani</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Veg Biryani</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£5.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chicken Biryani</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Lamb Biryani</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£7.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">King Prawns Biryani</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£10.99</span></div></div>
+</div>
+</div>
+<div>
+<h4 class="font-headline-md text-primary text-xl mb-6 flex items-center gap-2"><span class="material-symbols-outlined">restaurant</span> Rice</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Steam Rice</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Jeera Rice</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Vegetable Fried Rice</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£3.25</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Mushroom Fried Rice</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£3.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Egg Fried Rice</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£3.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chicken Fried Rice</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99</span></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BREADS -->
+<div data-tab-content="" id="breads">
+<div class="space-y-12">
+<div>
+<h4 class="font-headline-md text-primary text-xl mb-6 flex items-center gap-2"><span class="material-symbols-outlined">bakery_dining</span> Naan</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Plain Naan</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£1.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Butter Naan</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£1.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Garlic Naan</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chilli Garlic Naan</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Cheese Naan</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Laccha Naan</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Paneer Naan</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£3.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Peshwari Naan</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£3.49</span></div><p class="text-on-surface-variant text-sm leading-relaxed">Special for kids with coconut, almond powder and kishmish.</p></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Keema Naan</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£3.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Tandoori Roti</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£0.99</span></div></div>
+</div>
+</div>
+<div>
+<h4 class="font-headline-md text-primary text-xl mb-6 flex items-center gap-2"><span class="material-symbols-outlined">restaurant</span> Yogurt &amp; Raita</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Plain Yogurt</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£1.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Cucumber Raita</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Boondi Raita</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99</span></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- PIZZA & BURGERS -->
+<div data-tab-content="" id="pizza-burgers">
+<div class="space-y-12">
+<div>
+<h4 class="font-headline-md text-primary text-xl mb-6 flex items-center gap-2"><span class="material-symbols-outlined">local_pizza</span> Pizza (Large £4.99 / Extra Large £6.99)</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Margherita Pizza</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99 / £6.99</span></div><p class="text-on-surface-variant text-sm leading-relaxed">Cheese and tomato.</p></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Veggie Pizza</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99 / £6.99</span></div><p class="text-on-surface-variant text-sm leading-relaxed">Mushroom, pepper, onions, sweetcorn.</p></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Veggie Hot Pizza</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99 / £6.99</span></div><p class="text-on-surface-variant text-sm leading-relaxed">Peppers, onions, sweetcorn, green chilli, jalapenos.</p></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Paneer Pizza</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99 / £6.99</span></div><p class="text-on-surface-variant text-sm leading-relaxed">Paneer, onions, black olive, green chilli.</p></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chicken Supreme Pizza</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99 / £6.99</span></div><p class="text-on-surface-variant text-sm leading-relaxed">Chicken tikka, green chilli, mushroom, jalapenos.</p></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chicken Hot Pizza</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99 / £6.99</span></div><p class="text-on-surface-variant text-sm leading-relaxed">Cheese and pepperoni.</p></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Pepperoni Pizza</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99 / £6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Kebab Pizza</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99 / £6.99</span></div><p class="text-on-surface-variant text-sm leading-relaxed">Cheese, lamb kebab, onion, green pepper, sweetcorn, chicken tikka.</p></div>
+</div>
+</div>
+<div>
+<h4 class="font-headline-md text-primary text-xl mb-6 flex items-center gap-2"><span class="material-symbols-outlined">lunch_dining</span> Burgers (Regular £2.99 / Large £6.99 — add drink &amp; chips for £1.49)</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Chicken Stick Burger</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99 / £6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Veggie Burger</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99 / £6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Paneer Burger</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99 / £6.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Fish Burger</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99 / £6.99</span></div></div>
+</div>
+</div>
+<div>
+<h4 class="font-headline-md text-primary text-xl mb-6 flex items-center gap-2"><span class="material-symbols-outlined">eco</span> Salad</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Punjabi Salad</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Onion Salad</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£1.99</span></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SIDES & DRINKS -->
+<div data-tab-content="" id="sides-drinks">
+<div class="space-y-12">
+<div>
+<h4 class="font-headline-md text-primary text-xl mb-6 flex items-center gap-2"><span class="material-symbols-outlined">restaurant</span> Papad</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Plain Papad</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£0.79</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Masala Papad</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£1.25</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Fried Papad</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Roasted Papad</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£0.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Peanut Masala</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Fried / Masala Peanut</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£3.49</span></div></div>
+</div>
+</div>
+<div>
+<h4 class="font-headline-md text-primary text-xl mb-6 flex items-center gap-2"><span class="material-symbols-outlined">local_bar</span> Lassi &amp; Soft Drinks</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Sweet Lassi</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Salty Lassi</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Mango Lassi</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£3.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Fresh Juices</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Coca-Cola</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Sprite</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Fanta</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">7UP</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Water (500ml)</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£1.49</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Water (1.5L)</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£2.49</span></div></div>
+</div>
+</div>
+<div>
+<h4 class="font-headline-md text-primary text-xl mb-6 flex items-center gap-2"><span class="material-symbols-outlined">icecream</span> Shakes</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Mango Shake</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Banana Shake</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£5.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Oreo Shake</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99</span></div></div>
+<div class="menu-card p-6 rounded-lg group"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-md text-2xl text-cream-white group-hover:text-primary transition-colors">Ferrero Shake</h3><span class="text-rich-gold font-bold whitespace-nowrap ml-4">£4.99</span></div></div>
+</div>
+</div>
+</div>
+</div>
+
+</section>
+<!-- Family Heritage Section -->
+<section class="py-24 bg-surface-dark border-y border-rich-gold/10">
+<div class="max-w-container-max mx-auto px-margin-mobile">
+<div class="flex flex-col md:flex-row items-center gap-12">
+<div class="w-full md:w-1/2">
+<div class="relative group">
+<div class="absolute -inset-4 border-2 border-rich-gold/20 rounded-xl group-hover:border-rich-gold/40 transition-all duration-500"></div>
+<img alt="Our Family" class="relative rounded-lg shadow-2xl w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUxhoKADzRJuSz98hy8u2iKMOqBztqIeCDZ2n9RSJJLo--Rbsl0Nx1cQ6vl6enJ7IHl8h6M2loVeeCSzNur7-a1Gcrnikp_xyu1mQhId1kWNF6S08aQpC4cOPEUWfX7pNmNfR676R1hmxivBnNFaBuw8rkvLf4vGOLodHEacf4kXa5k4KZf3o2MPcR9bDN8plJfw12PtXDBiEa9WrTsNgAD9C79SiGDl0eqWoEVSHrE4E1EqIlhjG2MmdS-arNS4n7mxCzHzOjfi94"/>
+</div>
+</div>
+<div class="w-full md:w-1/2 space-y-6">
+<span class="text-primary font-label-md uppercase tracking-[0.2em]">Our Story</span>
+<h2 class="font-headline-lg text-headline-lg text-cream-white leading-tight">A Legacy of Love &amp; Flavour</h2>
+<div class="w-16 h-1 bg-rich-gold mb-8"></div>
+<p class="text-on-surface-variant leading-relaxed text-lg">
+                            At Desi Swad, the kitchen isn't just where we cook—it's where our family heritage comes to life. Our roots trace back to the heart of Punjab, where recipes were passed down through generations like sacred heirlooms. When we brought our passion to Southall, we brought more than just spices; we brought the warmth of a Punjabi home.
+                        </p>
+<p class="text-on-surface-variant leading-relaxed text-lg">
+                            Every plate we serve is a tribute to our community and the values we hold dear. We believe that food should be authentic, vibrant, and made with a soul that you can taste in every bite. It’s this blend of tradition and "cool" Southall energy that makes Desi Swad more than a restaurant—it's a celebration of where we come from.
+                        </p>
+<p class="text-on-surface-variant leading-relaxed text-lg font-medium italic">
+                            "From our family table to yours, we serve every meal with the heartbeat of Punjab."
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Proof Refinement -->
+<section class="py-24 bg-deep-navy">
+<div class="max-w-container-max mx-auto px-margin-mobile text-center">
+<h2 class="font-headline-md text-headline-md mb-2 text-cream-white">Join the Community</h2>
+<p class="text-on-surface-variant mb-12 font-body-md">Follow our journey and see what's cooking daily in our Southall kitchen.</p>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="group flex items-center gap-4 bg-surface-dark border border-rich-gold/20 px-8 py-5 rounded-xl hover:border-rich-gold/60 transition-all duration-300 hover:-translate-y-1" href="https://www.instagram.com/desi_swad_southall/" target="_blank">
+<div class="w-12 h-12 rounded-full bg-rich-gold/10 flex items-center justify-center group-hover:bg-rich-gold transition-colors">
+<svg class="w-6 h-6 text-rich-gold group-hover:text-deep-navy" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</div>
+<div class="text-left">
+<p class="text-cream-white font-bold text-lg leading-tight">Instagram</p>
+<p class="text-on-surface-variant text-sm">@desi_swad_southall</p>
+</div>
+</a>
+<a class="group flex items-center gap-4 bg-surface-dark border border-rich-gold/20 px-8 py-5 rounded-xl hover:border-rich-gold/60 transition-all duration-300 hover:-translate-y-1" href="https://www.tiktok.com/@desi_swad_southall" target="_blank">
+<div class="w-12 h-12 rounded-full bg-rich-gold/10 flex items-center justify-center group-hover:bg-rich-gold transition-colors">
+<svg class="w-6 h-6 text-rich-gold group-hover:text-deep-navy" fill="currentColor" viewbox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.9-.32-1.98-.23-2.81.36-.54.38-.89.98-1.03 1.64-.17.65.02 1.35.41 1.9.36.56.95.96 1.6 1.14.64.18 1.34.12 1.93-.19.64-.33 1.11-.93 1.28-1.63.07-.4.07-.81.07-1.22L12.525.02z"></path></svg>
+</div>
+<div class="text-left">
+<p class="text-cream-white font-bold text-lg leading-tight">TikTok</p>
+<p class="text-on-surface-variant text-sm">@desi_swad_southall</p>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- Delivery CTA -->
+<section class="py-24 bg-surface-dark border-t border-rich-gold/10">
+<div class="max-w-container-max mx-auto px-margin-mobile text-center">
+<h2 class="font-headline-md text-headline-md mb-4 text-cream-white">Order Punjabi Bliss to Your Door</h2>
+<p class="text-on-surface-variant mb-10 max-w-xl mx-auto font-body-md">Skip the queue and enjoy Desi Swad in the comfort of your own home through our trusted delivery partners.</p>
+<div class="flex flex-wrap justify-center items-center gap-8">
+<a href="https://www.just-eat.co.uk/restaurants-desi-swad-norwood-green/menu" target="_blank" rel="noopener" class="shimmer-btn bg-rich-gold text-deep-navy px-8 py-4 rounded-lg font-label-md flex items-center gap-2 hover:shadow-gold-glow transition-all"><span class="material-symbols-outlined">delivery_dining</span> Just Eat</a>
+<a href="https://deliveroo.co.uk/menu/london/norwood-green/desi-swad-southall" target="_blank" rel="noopener" class="shimmer-btn bg-rich-gold text-deep-navy px-8 py-4 rounded-lg font-label-md flex items-center gap-2 hover:shadow-gold-glow transition-all"><span class="material-symbols-outlined">delivery_dining</span> Deliveroo</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-deep-navy border-t border-rich-gold/20 py-24 px-margin-mobile md:px-section-padding">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+<div class="max-w-xs">
+<span class="text-headline-md font-headline-md text-primary block mb-4">Desi Swad</span>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                    Authentic Southall Punjabi flavors crafted with passion and tradition.
+                </p>
+<div class="flex gap-6">
+<a class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform" href="https://www.instagram.com/desi_swad_southall/" target="_blank">restaurant_menu</a>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform">share</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform">location_on</span>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-md text-primary uppercase tracking-widest">Order From</h4>
+<div class="flex flex-col gap-2">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="https://www.just-eat.co.uk/restaurants-desi-swad-norwood-green/menu" target="_blank" rel="noopener">Just Eat</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="https://deliveroo.co.uk/menu/london/norwood-green/desi-swad-southall" target="_blank" rel="noopener">Deliveroo</a>
+</div>
+</div>
+<div class="flex flex-col gap-2 max-w-sm md:text-right">
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                    © 2024 Desi Swad. 34 King Street, Southall, UB2 4DB.<br/>
+                    Open Mon-Sun 12pm-11pm. Food Hygiene Rating 5.
+                </p>
+</div>
+</div>
+</footer>
+<script>
+        function switchTab(tabId, element) {
+            // Hide all contents
+            document.querySelectorAll('[data-tab-content]').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update button styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('hover:bg-rich-gold/10');
+            });
+            
+            element.classList.add('tab-active');
+            element.classList.remove('hover:bg-rich-gold/10');
+            
+            // Smooth scroll to top of section
+            const target = document.getElementById(tabId);
+            const offset = 220; 
+            const bodyRect = document.body.getBoundingClientRect().top;
+            const elementRect = target.getBoundingClientRect().top;
+            const elementPosition = elementRect - bodyRect;
+            const offsetPosition = elementPosition - offset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+
+        // Simple Reveal On Scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeInUp');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-card').forEach(el => observer.observe(el));
+    </script>
+<script>
+(function(){
+  const btn = document.querySelector('button.md\\:hidden');
+  const menu = document.querySelector('.hidden.md\\:flex');
+  if(!btn || !menu) return;
+  btn.addEventListener('click', function(){
+    if(menu.classList.contains('hidden')){
+      menu.classList.remove('hidden');
+      menu.classList.add('flex','flex-col','absolute','top-20','left-0','w-full','bg-deep-navy','p-6','gap-4','z-50','border-b','border-rich-gold/20');
+    } else {
+      menu.classList.add('hidden');
+      menu.classList.remove('flex','flex-col','absolute','top-20','left-0','w-full','bg-deep-navy','p-6','gap-4','z-50','border-b','border-rich-gold/20');
+    }
+  });
+})();
+</script>
+</body></html>
+
+

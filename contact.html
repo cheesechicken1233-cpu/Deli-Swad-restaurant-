@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Us | Desi Swad</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #171307;
+            color: #ebe2cd;
+            scroll-behavior: smooth;
+        }
+        .shimmer-btn:hover {
+            background: linear-gradient(45deg, #C9A84C 25%, #e6c364 50%, #C9A84C 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+        .royal-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+            position: relative;
+            opacity: 0.4;
+        }
+        .royal-divider::after {
+            content: '◆';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #C9A84C;
+            font-size: 0.75rem;
+            background: #171307;
+            padding: 0 10px;
+        }
+        .glow-card:hover {
+            box-shadow: 0px 0px 30px rgba(201, 168, 76, 0.12);
+            border-color: rgba(201, 168, 76, 0.4);
+        }
+        .input-underline {
+            border: none;
+            border-bottom: 1px solid #99907e;
+            background: transparent !important;
+            transition: all 0.3s ease;
+        }
+        .input-underline:focus {
+            border-bottom: 1px solid #e6c364;
+            ring: 0;
+            outline: none;
+            box-shadow: none;
+        }
+        .velvet-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 9999;
+            background-image: url("https://www.transparenttextures.com/patterns/black-linen.png");
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "rich-gold": "#C9A84C",
+                        "deep-navy": "#0A0F2C",
+                        "surface-dark": "#0D1336",
+                        "gold-glow": "rgba(201, 168, 76, 0.15)",
+                        "primary": "#e6c364",
+                        "on-surface": "#ebe2cd",
+                        "on-surface-variant": "#d0c5b2",
+                        "background": "#171307",
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-padding": "120px",
+                        "container-max": "1200px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "20px",
+                        "stack-lg": "64px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["EB Garamond"],
+                        "headline-md": ["EB Garamond"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["EB Garamond"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<div class="velvet-grain"></div>
+<!-- Navigation -->
+<header class="bg-deep-navy dark:bg-deep-navy dock full-width top-0 sticky border-b border-rich-gold/10 shadow-lg shadow-gold-glow z-50 h-20">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-section-padding max-w-container-max mx-auto h-full">
+<a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity"><img src="https://lh3.googleusercontent.com/aida/AP1WRLsVFoK8O6V2p9XdOQChmeGsje1CwQRLTyk3iT7Y24eTvvkplr1htBtiUYXeVD8B1pwlt2GusjjxKoqvvYp3q9Z9GOgtbuRp4TDBwd7vJwAkv2VNPt_Fq-QSG8xESLBKSIOy77Rrb48Yvew8cMwkBCayCyicqpBN7zqFkPNpkimx4PkATAfwdsvvLbx3QP3HYslo-gUs2TZjFMZJoKOzyIk06qxDDAAn8YpqAUlvIHHs4XTbyyyERlQ4jqOg" alt="Desi Swad Logo" class="h-10 w-auto"/><span class="text-headline-md font-headline-md text-primary dark:text-primary tracking-tight">Desi Swad</span></a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300" href="index.html">Home</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300" href="menu.html">Menu</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300" href="about.html">About</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300" href="order.html">Order Now</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md" href="contact.html">Contact</a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-32 pb-24 overflow-hidden">
+
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-section-padding relative z-10 text-center">
+<span class="font-label-md text-label-md text-primary uppercase tracking-[0.3em] mb-4 block">Get in Touch</span>
+<h1 class="font-display-lg text-display-lg mb-6">Find Us</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
+                    We're in the heart of Southall — come say hello. Experience the authentic taste of Punjab in an atmosphere of regal sophistication.
+                </p>
+</div>
+</section>
+<!-- Main Content Cluster -->
+<section class="pb-section-padding px-margin-mobile md:px-section-padding max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left: Contact Info & Form -->
+<div class="lg:col-span-7 flex flex-col gap-12">
+<!-- Contact Form Card -->
+<div class="bg-surface-dark p-8 md:p-12 border border-rich-gold/20 glow-card transition-all duration-500">
+<h2 class="font-headline-md text-headline-md mb-8 text-primary">Send a Message</h2>
+<form action="#" class="flex flex-col gap-8" method="POST">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md uppercase text-on-surface-variant opacity-60">Full Name</label>
+<input class="input-underline font-body-md text-on-surface placeholder:text-on-surface-variant/30" placeholder="Arjun Singh" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md uppercase text-on-surface-variant opacity-60">Email Address</label>
+<input class="input-underline font-body-md text-on-surface placeholder:text-on-surface-variant/30" placeholder="arjun@example.com" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md uppercase text-on-surface-variant opacity-60">Reason for Inquiry</label>
+<select class="input-underline font-body-md text-on-surface appearance-none py-2">
+<option class="bg-deep-navy">General Inquiry</option>
+<option class="bg-deep-navy">Catering &amp; Events</option>
+<option class="bg-deep-navy">Table Reservation</option>
+<option class="bg-deep-navy">Careers</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md uppercase text-on-surface-variant opacity-60">Message</label>
+<textarea class="input-underline font-body-md text-on-surface placeholder:text-on-surface-variant/30" placeholder="Tell us how we can help..." rows="4"></textarea>
+</div>
+<button class="shimmer-btn bg-rich-gold text-deep-navy font-label-md text-label-md py-5 mt-4 transition-all duration-300 font-bold active:scale-95" type="submit">
+                                SEND MESSAGE
+                            </button>
+</form>
+</div>
+</div>
+<!-- Right: Map & Location Details -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<!-- Map Container -->
+<div class="h-[400px] w-full bg-surface-dark border border-rich-gold/20 overflow-hidden relative">
+<div class="absolute inset-0 bg-deep-navy/40 z-10 pointer-events-none"></div>
+<img class="w-full h-full object-cover grayscale opacity-50 contrast-125" data-alt="A dark, stylized map interface with gold pin highlights showing a metropolitan city grid. The aesthetic is luxury and moody, with high contrast between deep navy streets and glowing metallic gold navigation markers and points of interest." data-location="Southall, UK" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTi_G7yG8gkZZ0ESKwYnguUxlf_OZ-4OdO96c9bQnPdeMPUASxZgxYi_Qkg5CGX-9QxrGtcU3KLpgJNcApUkjEWVIIYONavCPuPEyTpCRLkpbmLaRM4PazeFBWMJNR-KrULjTMIztzU4qFguM2BQKJw17jAZhuXn_a-8vPAe3DZKOu-TpZ80ec0jEe1NDhJeLZdev9JOlEOBOtGxGWNKHfUl-Acb2ABBk-xEWZXDHdqgO-LVCX-3kO8iVHUAPryi6Kbw877vfGRqNt"/>
+<div class="absolute inset-0 flex items-center justify-center z-20">
+<div class="bg-rich-gold p-4 rounded-full shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-deep-navy" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+</div>
+<!-- Info Cards Grid -->
+<div class="grid grid-cols-1 gap-6">
+<div class="bg-surface-dark p-6 border border-rich-gold/10 hover:border-rich-gold/30 transition-colors">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-1 uppercase">Visit Us</h4>
+<p class="font-body-md text-on-surface">34 King Street, Southall, UB2 4DB</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark p-6 border border-rich-gold/10 hover:border-rich-gold/30 transition-colors">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-1 uppercase">Opening Hours</h4>
+<p class="font-body-md text-on-surface">Monday – Sunday<br/>12:00 PM – 11:00 PM</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark p-6 border border-rich-gold/10 hover:border-rich-gold/30 transition-colors">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">verified</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-1 uppercase">Hygiene &amp; Rating</h4>
+<div class="flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-on-surface">Food Hygiene Rating: 5 (Excellent)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Socials Cluster -->
+<div class="flex justify-center gap-6 py-4">
+<a class="w-12 h-12 flex items-center justify-center rounded-full border border-rich-gold/20 hover:bg-rich-gold/10 transition-all text-primary" href="https://www.instagram.com/desi_swad_southall/" target="_blank"><span class="material-symbols-outlined">share</span>
+</a>
+<a class="w-12 h-12 flex items-center justify-center rounded-full border border-rich-gold/20 hover:bg-rich-gold/10 transition-all text-primary" href="https://www.tiktok.com/@desi_swad_southall" target="_blank"><span class="material-symbols-outlined">restaurant</span>
+</a>
+<a class="w-12 h-12 flex items-center justify-center rounded-full border border-rich-gold/20 hover:bg-rich-gold/10 transition-all text-primary" href="https://maps.google.com/?q=34+King+Street+Southall+UB2+4DB" target="_blank"><span class="material-symbols-outlined">public</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Divider with Motif -->
+<div class="max-w-container-max mx-auto px-margin-mobile">
+<div class="royal-divider"></div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-deep-navy border-t border-rich-gold/20 mt-section-padding">
+<div class="flex flex-col md:flex-row justify-between items-center w-full py-stack-lg px-margin-mobile md:px-section-padding max-w-container-max mx-auto gap-stack-md">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="text-headline-md font-headline-md text-primary dark:text-primary">Desi Swad</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md text-center md:text-left opacity-70">
+                    © 2024 Desi Swad. 34 King Street, Southall, UB2 4DB. Open Mon-Sun 12pm-11pm. Food Hygiene Rating 5.
+                </p>
+</div>
+<div class="flex flex-col items-center md:items-end gap-6">
+<div class="flex gap-8">
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors" href="https://www.just-eat.co.uk/restaurants-desi-swad-norwood-green/menu" target="_blank" rel="noopener">Just Eat</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors" href="https://deliveroo.co.uk/menu/london/norwood-green/desi-swad-southall" target="_blank" rel="noopener">Deliveroo</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary text-sm">payments</span>
+<span class="material-symbols-outlined text-primary text-sm">contactless</span>
+<span class="material-symbols-outlined text-primary text-sm">shield</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple intersection observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section, .glow-card').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(20px)";
+            el.style.transition = "all 0.8s ease-out";
+            observer.observe(el);
+        });
+
+        // Form Submission micro-interaction
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'SENDING...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.innerText = 'MESSAGE SENT';
+                btn.classList.add('bg-green-600');
+                e.target.reset();
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove('bg-green-600');
+                    btn.disabled = false;
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+<script>
+(function(){
+  const btn = document.querySelector('button.md\\:hidden');
+  const menu = document.querySelector('.hidden.md\\:flex');
+  if(!btn || !menu) return;
+  btn.addEventListener('click', function(){
+    if(menu.classList.contains('hidden')){
+      menu.classList.remove('hidden');
+      menu.classList.add('flex','flex-col','absolute','top-20','left-0','w-full','bg-deep-navy','p-6','gap-4','z-50','border-b','border-rich-gold/20');
+    } else {
+      menu.classList.add('hidden');
+      menu.classList.remove('flex','flex-col','absolute','top-20','left-0','w-full','bg-deep-navy','p-6','gap-4','z-50','border-b','border-rich-gold/20');
+    }
+  });
+})();
+</script>
+</body></html>
+
+

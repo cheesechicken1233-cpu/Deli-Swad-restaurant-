@@ -1,0 +1,569 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Desi Swad | Authentic Indian Flavours in Southall</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#b9c3ff",
+                    "on-surface": "#ebe2cd",
+                    "surface-variant": "#393526",
+                    "on-surface-variant": "#d0c5b2",
+                    "on-primary": "#3d2e00",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#2e2a1c",
+                    "surface": "#171307",
+                    "primary-container": "#c9a84c",
+                    "on-tertiary": "#1e2b66",
+                    "rich-gold": "#C9A84C",
+                    "on-secondary-fixed": "#141936",
+                    "on-tertiary-fixed-variant": "#35437e",
+                    "gold-glow": "rgba(201, 168, 76, 0.15)",
+                    "on-error": "#690005",
+                    "surface-bright": "#3e392a",
+                    "tertiary-fixed": "#dde1ff",
+                    "secondary-fixed-dim": "#c0c4ea",
+                    "surface-container": "#231f12",
+                    "secondary-container": "#424767",
+                    "on-secondary": "#2a2e4c",
+                    "inverse-surface": "#ebe2cd",
+                    "surface-container-low": "#1f1b0f",
+                    "primary": "#e6c364",
+                    "outline-variant": "#4d4637",
+                    "inverse-on-surface": "#353022",
+                    "on-tertiary-fixed": "#041451",
+                    "on-primary-container": "#503d00",
+                    "inverse-primary": "#755b00",
+                    "error": "#ffb4ab",
+                    "on-background": "#ebe2cd",
+                    "outline": "#99907e",
+                    "on-secondary-container": "#b2b6db",
+                    "secondary": "#c0c4ea",
+                    "surface-tint": "#e6c364",
+                    "tertiary-container": "#9ba8eb",
+                    "primary-fixed": "#ffe08f",
+                    "cream-white": "#F5ECD7",
+                    "background": "#171307",
+                    "primary-fixed-dim": "#e6c364",
+                    "secondary-fixed": "#dee0ff",
+                    "surface-container-highest": "#393526",
+                    "surface-dark": "#0D1336",
+                    "on-tertiary-container": "#2e3b77",
+                    "tertiary": "#b9c4ff",
+                    "deep-navy": "#0A0F2C",
+                    "surface-container-lowest": "#110e04",
+                    "on-primary-fixed": "#241a00",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#404564",
+                    "on-primary-fixed-variant": "#584400",
+                    "surface-dim": "#171307"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "section-padding": "120px",
+                    "container-max": "1200px",
+                    "stack-sm": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "stack-lg": "64px",
+                    "stack-md": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["EB Garamond"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["EB Garamond"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["EB Garamond"],
+                    "headline-md": ["EB Garamond"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        
+        .royal-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #C9A84C, transparent);
+            position: relative;
+            margin: 4rem 0;
+        }
+        .royal-divider::after {
+            content: '◆';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #C9A84C;
+            background: #171307;
+            padding: 0 1rem;
+            font-size: 1.2rem;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gold-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .gold-shimmer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .glass-card {
+            background: #0D1336;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            box-shadow: 0 0 20px rgba(201, 168, 76, 0.15);
+            border-color: rgba(201, 168, 76, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary selection:text-on-primary overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="docked full-width top-0 sticky z-50 bg-deep-navy border-b border-rich-gold/10 shadow-lg shadow-gold-glow h-20 transition-all duration-300">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-section-padding max-w-container-max mx-auto h-full">
+<div class="flex items-center gap-4">
+<img alt="Desi Swad Logo" class="h-14 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLsVFoK8O6V2p9XdOQChmeGsje1CwQRLTyk3iT7Y24eTvvkplr1htBtiUYXeVD8B1pwlt2GusjjxKoqvvYp3q9Z9GOgtbuRp4TDBwd7vJwAkv2VNPt_Fq-QSG8xESLBKSIOy77Rrb48Yvew8cMwkBCayCyicqpBN7zqFkPNpkimx4PkATAfwdsvvLbx3QP3HYslo-gUs2TZjFMZJoKOzyIk06qxDDAAn8YpqAUlvIHHs4XTbyyyERlQ4jqOg"/>
+<span class="text-headline-md font-headline-md text-primary tracking-tight">Desi Swad</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="index.html">Home</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-300" href="menu.html">Menu</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-300" href="about.html">About</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-300" href="order.html">Order Now</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-300" href="contact.html">Contact</a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full h-screen flex items-center justify-center overflow-hidden">
+<!-- STITCH_SHADER_START:ANIMATION_6 class="absolute inset-0 w-full h-full opacity-40" -->
+<div class="absolute inset-0 w-full h-full opacity-40" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_6" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_6');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+float noise(vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Base deep navy
+    vec3 baseColor = vec3(0.039, 0.059, 0.173); // #0A0F2C
+    
+    // Darker vignetted corners
+    float vignette = 1.0 - smoothstep(0.3, 1.2, length(uv - 0.5));
+    vec3 color = baseColor * vignette;
+    
+    // Gold particles/shimmer
+    float shimmer = 0.0;
+    vec2 p = uv * 4.0;
+    p.y += u_time * 0.05;
+    
+    for(float i = 1.0; i < 4.0; i++) {
+        vec2 grid = floor(p * i * 10.0);
+        if(noise(grid) > 0.98) {
+            float blink = 0.5 + 0.5 * sin(u_time * 2.0 + noise(grid) * 10.0);
+            shimmer += blink * 0.15;
+        }
+    }
+    
+    vec3 gold = vec3(0.788, 0.659, 0.298); // #C9A84C
+    color += gold * shimmer * vignette;
+    
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_6 -->
+<div class="relative z-10 text-center px-margin-mobile max-w-4xl mx-auto fade-in-up" id="hero-content">
+<img alt="Logo" class="w-32 mx-auto mb-8 drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida/AP1WRLsVFoK8O6V2p9XdOQChmeGsje1CwQRLTyk3iT7Y24eTvvkplr1htBtiUYXeVD8B1pwlt2GusjjxKoqvvYp3q9Z9GOgtbuRp4TDBwd7vJwAkv2VNPt_Fq-QSG8xESLBKSIOy77Rrb48Yvew8cMwkBCayCyicqpBN7zqFkPNpkimx4PkATAfwdsvvLbx3QP3HYslo-gUs2TZjFMZJoKOzyIk06qxDDAAn8YpqAUlvIHHs4XTbyyyERlQ4jqOg"/>
+<h1 class="font-display-lg text-display-lg md:text-[84px] text-primary mb-6 leading-tight">Desi Swad</h1>
+<p class="font-headline-md text-headline-md text-cream-white mb-12 italic opacity-90">Authentic Indian Flavours. Born in Southall.</p>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<a class="gold-shimmer w-full md:w-auto px-10 py-4 bg-primary text-on-primary font-label-md text-label-md uppercase tracking-widest hover:scale-105 active:scale-95 transition-all duration-300" href="menu.html">
+                    Explore Our Menu
+                </a>
+<a class="w-full md:w-auto px-10 py-4 border border-primary text-primary font-label-md text-label-md uppercase tracking-widest hover:bg-primary/10 active:scale-95 transition-all duration-300" href="order.html">
+                    Order Now
+                </a>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+<span class="material-symbols-outlined text-primary text-4xl">expand_more</span>
+</div>
+</header>
+<!-- Welcome Strip -->
+<section class="bg-deep-navy py-12 relative z-20">
+<div class="max-w-container-max mx-auto px-margin-mobile grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex flex-col items-center text-center gap-4 fade-in-up">
+<span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-tighter">5-Star Hygiene</h3>
+<p class="text-on-surface-variant text-body-md font-body-md">Excellence in cleanliness and food safety.</p>
+</div>
+<div class="flex flex-col items-center text-center gap-4 fade-in-up">
+<span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-tighter">Southall Heart</h3>
+<p class="text-on-surface-variant text-body-md font-body-md">34 King Street, Southall, UB2 4DB.</p>
+</div>
+<div class="flex flex-col items-center text-center gap-4 fade-in-up">
+<span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-tighter">Dine In / Takeaway</h3>
+<p class="text-on-surface-variant text-body-md font-body-md">Savour here or in the comfort of home.</p>
+</div>
+</div>
+</section>
+<!-- Signature Dishes -->
+<section class="py-section-padding bg-background relative">
+<div class="max-w-container-max mx-auto px-margin-mobile">
+<div class="text-center mb-20 fade-in-up">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">The Dishes Everyone Talks About</h2>
+<div class="royal-divider mx-auto w-48"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Dish 1 -->
+<div class="glass-card p-6 flex flex-col group fade-in-up">
+<div class="relative overflow-hidden mb-6 aspect-square">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A gourmet close-up shot of golden Veg Hakka Noodles with vibrant stir-fried vegetables, presented in a dark ceramic bowl. The lighting is moody and dramatic with golden highlights reflecting the premium Indian restaurant aesthetic. The overall mood is sophisticated and authentic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPFoJVbscjmTZvI-za6bQw1NrSekvloSu-YvmN2oyKMWIqqsRyjLQREGl8EnHdKt3dM8J0sFZdY3fWkttOzcGwHmFePfbTXEMUPHMGy-K_xoQJ6X0sp1PGjr9sPIi6VZj-HGmfrg2uHoebbPvHSpu8OR7bMpETocY9evFwU7GpErOBMRW49UOoR6LJBBGWrBEP3z0lDksfXEd0CObgdUAwLP0_3VpJ2IJcr1MfwvnhEN0MlqjMW-9a0Q333tjcjtUkEetDq-Whjr2y"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-md text-[12px] uppercase">Most Popular</div>
+</div>
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="font-headline-md text-headline-md text-cream-white">Veg Hakka Noodles</h4>
+<span class="text-primary font-bold">£8.50</span>
+</div>
+<p class="text-on-surface-variant text-body-md font-body-md mb-6">Wok-tossed noodles with crunchy seasonal vegetables and authentic Desi spices.</p></div>
+<!-- Dish 2 -->
+<div class="glass-card p-6 flex flex-col group fade-in-up">
+<div class="relative overflow-hidden mb-6 aspect-square">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Traditional Punjabi Veg Samosas with a perfectly crisp, golden-brown crust, served with vibrant mint and tamarind chutneys on a dark slate background. The atmosphere is warm and inviting, using a palette of deep navy and rich gold tones to evoke luxury South Asian street food." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKsXyvO8ofp2AEzPBTcQyPFzZe9nryUhS9OmvVMyzM21TIDv708tqD9xL3leplkQo5xtQ1Xb6FfncOuUnI9y_aRQc8FUN-aVexjK2vXa0W_DYrPb5dTJ4G8XQrrTGRsW1HZ-bkNrgQiy_vv6DU3t_1DLsDTXwFopPW7Nzqm5mvPgHqQMblp8fulU_1z5bul_hai0ocXhFnaHF6kcdOF9eT39meOGlg2tHBODsnOO6GuNYVei8fvq352COfKIsmc0vbG13XFPuwuPe_"/>
+</div>
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="font-headline-md text-headline-md text-cream-white">Punjabi Veg Samosa</h4>
+<span class="text-primary font-bold">£4.50</span>
+</div>
+<p class="text-on-surface-variant text-body-md font-body-md mb-6">Hand-folded pastry stuffed with spiced potatoes and peas. A Southall classic.</p></div>
+<!-- Dish 3 -->
+<div class="glass-card p-6 flex flex-col group fade-in-up">
+<div class="relative overflow-hidden mb-6 aspect-square">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Succulent Sheekh Kebabs charred to perfection on a charcoal grill, garnished with fresh cilantro and lemon wedges. The image features a shallow depth of field, highlighting the juicy texture of the meat against a dark, moody background with subtle gold lighting accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlHOdc7lsR92fLf6njIxXfV0gB5pA3778xUEFQybQeBuaWtHpiBwJOFlXL19b2legsJS6VPsENlXWY9MtG9VfCjEdM1O68iBe1opFcalki2p36iVQoGUo27SpkAbzzx47NTFOmftuXEIR5ppCrFEfcdWQAgiioKWtitalNgopsN_lXOpdomozeVmqtadLwo_lvUEOoS9d574PrrwGazO2IA25W90k_n4chEB8RyHF1CUW6DVsZWIeidSo2VwbQHFisPxGwG8x_S2Ue"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-md text-[12px] uppercase">Most Popular</div>
+</div>
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="font-headline-md text-headline-md text-cream-white">Sheekh Kebab</h4>
+<span class="text-primary font-bold">£10.00</span>
+</div>
+<p class="text-on-surface-variant text-body-md font-body-md mb-6">Minced lamb infused with ginger, garlic, and our secret blend of ground spices.</p></div>
+<!-- Dish 4 -->
+<div class="glass-card p-6 flex flex-col group fade-in-up">
+<div class="relative overflow-hidden mb-6 aspect-square">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Creamy Dal Makhani slow-cooked to perfection, topped with a swirl of fresh cream and a dollop of butter in a rustic copper bowl. The background is a textured dark surface, illuminated by warm, candlelit-style lighting that emphasizes the rich, velvety texture of the lentils." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1moGQs9HMESPxaqpr3A1PCD4BcQhW6uiLl1kIdRQpknbLvsEzFjcpALQmXhEjWtdDJ3YII8p0uM2qoLsmgsThsdgHPz7vvlcrT7u0vZn_S2mlvjYhfF6q3NkkTbScvgXkC-EMxFijtBEPh5A_VaBhGus_oqR-_i7T7f07Z-8xeCddayANCJOODHITKgzXxL-1lwSGd0S2iaKYkZN1nE0exEBG1QHnX0Ou3ohioUslXsEXdzX5SdVVPbNch3aMn-h6CjNEV3HDifaq"/>
+</div>
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="font-headline-md text-headline-md text-cream-white">Dal Makhani</h4>
+<span class="text-primary font-bold">£12.99</span>
+</div>
+<p class="text-on-surface-variant text-body-md font-body-md mb-6">Black lentils slow-cooked for 24 hours with cream, butter, and smoked spices.</p></div>
+<!-- Dish 5 -->
+<div class="glass-card p-6 flex flex-col group fade-in-up">
+<div class="relative overflow-hidden mb-6 aspect-square">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Golden-fried Amritsari Fish with a spiced chickpea flour batter, served with traditional pickled onions and radish. The shot is high-contrast, moody, and highlights the crispy texture of the fish against a dark, minimalist Southall dining room aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5NW-PrIpnUlNUM1F90vLEfOIte-e7W9HRDgWUj-i96NiyAESJxic6vStdLMlBdvVr46Yqgc0tRHp5th6Qt4CqnuLzBLTnxKoyIyxd8B8f90q99xtHPL15BQxGRgoiyEYcAN_w4y25QQ_qqQa8scBzvL4TuoetiavykRvmTRVQAYWbsxfh3GfTli1xfy1IkNAh8d5WDfQvXEzugaHZ2tct7BKXFF9KGS7u3Y4cDokOOAcbV3e5P0JLFUr7Fev1H07odo1zou9GO9hz"/>
+</div>
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="font-headline-md text-headline-md text-cream-white">Amritsari Fish</h4>
+<span class="text-primary font-bold">£10.00</span>
+</div>
+<p class="text-on-surface-variant text-body-md font-body-md mb-6">Crispy carom-flavored fish pakoras, a speciality from the streets of Amritsar.</p></div>
+<!-- Dish 6 -->
+<div class="glass-card p-6 flex flex-col group fade-in-up">
+<div class="relative overflow-hidden mb-6 aspect-square">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A grand Desi Swad Mix Grill platter featuring a variety of tandoori meats like chicken tikka, lamb chops, and seekh kebabs, served on a sizzling platter with grilled peppers and onions. The image is rich with steam and vibrant colors, framed by a dark, atmospheric restaurant setting with gold metallic accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfWIw0ejzrz9DF6JJDMjlVKbrKd384Ao4F7dp25JlfxAZeKFtmWGUpRyx0jsBn1bJzpyUL045aaKSetkI5Ia89nDgRqiRVPE71Nh3UkHYYzUu2SyuoE7FJZmGSa1VQ71HsC7yDIIxa_vy9_uXexYX6LEequzKh7bDFKRTdriA8j3rf6sD43RyQGhIx5vPURXZ7XgM5a7UednmE-i6Fks8H9fNayFjdS-TmfNdXh3gJ0pdWCFq_OOeQmiiA6S17EFxnq7nZ0EZgcaAQ"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-md text-[12px] uppercase">Most Popular</div>
+</div>
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="font-headline-md text-headline-md text-cream-white">Mix Grill</h4>
+<span class="text-primary font-bold">£20.00</span>
+</div>
+<p class="text-on-surface-variant text-body-md font-body-md mb-6">The ultimate feast. Tandoori Chicken, Seekh Kebab, Lamb Chops, and Fish Tikka.</p></div>
+</div>
+</div>
+</section>
+<!-- About Teaser -->
+<section class="relative bg-surface-dark py-section-padding overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-mobile flex flex-col md:flex-row items-center gap-stack-lg">
+<div class="w-full md:w-1/2 fade-in-up">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">Fresh Every Day.<br/>Rooted in Tradition.</h2>
+<p class="text-body-lg font-body-lg text-on-surface mb-8">At Desi Swad, we don't just cook; we tell stories. Every dish is a tribute to the bustling food streets of Punjab and the vibrant community of Southall. Using only the freshest local ingredients and traditional tandoors, we bring you the soul of India, one plate at a time.</p>
+<div class="flex items-center gap-4 text-primary">
+<div class="h-[1px] w-12 bg-primary"></div>
+<span class="font-label-md text-label-md uppercase tracking-widest">Established in Southall</span>
+</div>
+</div>
+<div class="w-full md:w-1/2 relative fade-in-up">
+<div class="absolute -top-4 -left-4 w-full h-full border border-primary/20 -z-10 translate-x-4 translate-y-4"></div>
+<img alt="Celebrating at Desi Swad" class="w-full h-auto hover:scale-[1.02] transition-all duration-700 shadow-2xl rounded-lg" src="images/image-1781648935984.webp"/>
+</div>
+</div>
+</section>
+<!-- Order Platforms -->
+<section class="py-section-padding bg-background">
+<div class="max-w-container-max mx-auto px-margin-mobile text-center mb-12 fade-in-up">
+<h2 class="font-headline-md text-headline-md text-cream-white">Available for Delivery</h2>
+<p class="text-on-surface-variant mt-2">Get the Swad delivered straight to your doorstep.</p>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile grid grid-cols-1 md:grid-cols-2 gap-gutter max-w-2xl">
+<a class="glass-card p-10 flex flex-col items-center group fade-in-up" href="https://www.just-eat.co.uk/restaurants-desi-swad-norwood-green/menu" target="_blank" rel="noopener">
+<span class="text-headline-md font-headline-md text-primary mb-4 group-hover:scale-110 transition-transform">Just Eat</span>
+<span class="text-on-surface-variant font-label-md text-[12px] uppercase">Order Online</span>
+</a>
+<a class="glass-card p-10 flex flex-col items-center group fade-in-up" href="https://deliveroo.co.uk/menu/london/norwood-green/desi-swad-southall" target="_blank" rel="noopener">
+<span class="text-headline-md font-headline-md text-primary mb-4 group-hover:scale-110 transition-transform">Deliveroo</span>
+<span class="text-on-surface-variant font-label-md text-[12px] uppercase">Order Online</span>
+</a>
+</div>
+</section>
+<!-- Social Proof -->
+<section class="py-section-padding bg-deep-navy">
+<div class="max-w-container-max mx-auto px-margin-mobile">
+<div class="text-center mb-16 fade-in-up">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Follow Our Journey</h2>
+<p class="text-cream-white font-body-md opacity-70">@desi_swad_southall on TikTok &amp; Instagram</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8" id="tiktok-grid">
+<div class="tt-wrap" data-vid="7610939591498992919">
+<iframe src="https://www.tiktok.com/embed/v2/7610939591498992919" allowfullscreen allow="autoplay; encrypted-media" style="width:325px;height:578px;border:none;border-radius:12px;" frameborder="0"></iframe>
+</div>
+<div class="tt-wrap" data-vid="7642805904672328982">
+<iframe src="https://www.tiktok.com/embed/v2/7642805904672328982" allowfullscreen allow="autoplay; encrypted-media" style="width:325px;height:578px;border:none;border-radius:12px;" frameborder="0"></iframe>
+</div>
+</div>
+<script>
+(function(){
+  var wraps = document.querySelectorAll('#tiktok-grid .tt-wrap');
+  wraps.forEach(function(wrap){
+    wrap.addEventListener('click', function(){
+      wraps.forEach(function(other){
+        if(other !== wrap){
+          var iframe = other.querySelector('iframe');
+          var src = iframe.src;
+          iframe.src = '';
+          iframe.src = src;
+        }
+      });
+    }, true);
+  });
+})();
+</script>
+<div class="mt-12 text-center">
+<h2 class="font-headline-md text-headline-md text-cream-white mb-6">Socials</h2>
+<div class="flex justify-center gap-10">
+<a href="https://www.tiktok.com/@desi_swad_southall" target="_blank" rel="noopener" class="flex items-center gap-3 text-primary hover:text-cream-white transition-colors text-xl font-bold">
+<svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/></svg>
+TikTok
+</a>
+<a href="https://www.instagram.com/desi_swad_southall/" target="_blank" rel="noopener" class="flex items-center gap-3 text-primary hover:text-cream-white transition-colors text-xl font-bold">
+<svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+Instagram
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-deep-navy border-t border-rich-gold/20 w-full rounded-none">
+<div class="flex flex-col md:flex-row justify-between items-center w-full py-stack-lg px-margin-mobile md:px-section-padding max-w-container-max mx-auto gap-stack-md">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="flex items-center gap-3">
+<img alt="Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida/AP1WRLsVFoK8O6V2p9XdOQChmeGsje1CwQRLTyk3iT7Y24eTvvkplr1htBtiUYXeVD8B1pwlt2GusjjxKoqvvYp3q9Z9GOgtbuRp4TDBwd7vJwAkv2VNPt_Fq-QSG8xESLBKSIOy77Rrb48Yvew8cMwkBCayCyicqpBN7zqFkPNpkimx4PkATAfwdsvvLbx3QP3HYslo-gUs2TZjFMZJoKOzyIk06qxDDAAn8YpqAUlvIHHs4XTbyyyERlQ4jqOg"/>
+<span class="text-headline-md font-headline-md text-primary">Desi Swad</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md max-w-sm text-center md:text-left">
+                    © 2024 Desi Swad. 34 King Street, Southall, UB2 4DB. Open Mon-Sun 12pm-11pm. Food Hygiene Rating 5.
+                </p>
+</div>
+<div class="flex gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="https://www.just-eat.co.uk/restaurants-desi-swad-norwood-green/menu" target="_blank" rel="noopener">Just Eat</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="https://deliveroo.co.uk/menu/london/norwood-green/desi-swad-southall" target="_blank" rel="noopener">Deliveroo</a>
+</div>
+<div class="flex gap-6">
+<a class="text-primary hover:scale-110 transition-transform" href="https://www.instagram.com/desi_swad_southall/" target="_blank">
+<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+<a class="text-primary hover:scale-110 transition-transform" href="https://www.tiktok.com/@desi_swad_southall" target="_blank">
+<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"></path></svg>
+</a>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth scroll fade-in
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initialize hero content on load
+        window.addEventListener('load', () => {
+            document.getElementById('hero-content').classList.add('visible');
+        });
+    </script>
+<script>
+(function(){
+  const btn = document.querySelector('button.md\\:hidden');
+  const menu = document.querySelector('.hidden.md\\:flex');
+  if(!btn || !menu) return;
+  btn.addEventListener('click', function(){
+    if(menu.classList.contains('hidden')){
+      menu.classList.remove('hidden');
+      menu.classList.add('flex','flex-col','absolute','top-20','left-0','w-full','bg-deep-navy','p-6','gap-4','z-50','border-b','border-rich-gold/20');
+    } else {
+      menu.classList.add('hidden');
+      menu.classList.remove('flex','flex-col','absolute','top-20','left-0','w-full','bg-deep-navy','p-6','gap-4','z-50','border-b','border-rich-gold/20');
+    }
+  });
+})();
+</script>
+</body></html>
+
+

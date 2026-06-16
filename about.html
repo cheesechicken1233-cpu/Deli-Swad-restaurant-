@@ -1,0 +1,419 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | Desi Swad - Southall's Finest Indian Street Food</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #171307;
+            color: #ebe2cd;
+            overflow-x: hidden;
+        }
+
+        .royal-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #C9A84C 50%, transparent 100%);
+            position: relative;
+            width: 100%;
+            margin: 4rem 0;
+        }
+
+        .royal-divider::after {
+            content: '◈';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: #171307;
+            padding: 0 1rem;
+            color: #C9A84C;
+            font-size: 1.2rem;
+        }
+
+        .gold-shimmer:hover {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gold-shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,224,143, 0.3), transparent);
+            transform: rotate(45deg);
+            transition: 0.8s;
+            pointer-events: none;
+        }
+
+        .gold-shimmer:hover::after {
+            left: 100%;
+            top: 100%;
+        }
+
+        .atmosphere-overlay {
+            background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLuJdy6UNg-qh8LxWxAeX2ku6rM_wuc2BF7Vkkoe7hnbIcPz2fElBDnn30a1DYOkzn90HFIqSwiw87L_Uzvr1Y0nig-weKlE7Q7MG2LNdhmpp1msR04Wfu0dh0fgMYE8Yz0Qr_n-1Nfr47s7yrbQegMdkrvD2hzKFzYL3WJBUNfaaIjgGqwGzhz6xYcfnSqS9pJlB1_9rFf64xocAd6AV79e7xVcObAjVZs3ISHo4fDqzYd1LRl1DadCFkI6');
+            background-size: cover;
+            background-attachment: fixed;
+            opacity: 0.15;
+            filter: grayscale(100%) contrast(120%);
+        }
+
+        .parallax-bg {
+            transition: transform 0.1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .glow-on-hover:hover {
+            box-shadow: 0px 0px 20px rgba(201, 168, 76, 0.15);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#b9c3ff",
+                        "on-surface": "#ebe2cd",
+                        "surface-variant": "#393526",
+                        "on-surface-variant": "#d0c5b2",
+                        "on-primary": "#3d2e00",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#2e2a1c",
+                        "surface": "#171307",
+                        "primary-container": "#c9a84c",
+                        "on-tertiary": "#1e2b66",
+                        "rich-gold": "#C9A84C",
+                        "on-secondary-fixed": "#141936",
+                        "on-tertiary-fixed-variant": "#35437e",
+                        "gold-glow": "rgba(201, 168, 76, 0.15)",
+                        "on-error": "#690005",
+                        "surface-bright": "#3e392a",
+                        "tertiary-fixed": "#dde1ff",
+                        "secondary-fixed-dim": "#c0c4ea",
+                        "surface-container": "#231f12",
+                        "secondary-container": "#424767",
+                        "on-secondary": "#2a2e4c",
+                        "inverse-surface": "#ebe2cd",
+                        "surface-container-low": "#1f1b0f",
+                        "primary": "#e6c364",
+                        "outline-variant": "#4d4637",
+                        "inverse-on-surface": "#353022",
+                        "on-tertiary-fixed": "#041451",
+                        "on-primary-container": "#503d00",
+                        "inverse-primary": "#755b00",
+                        "error": "#ffb4ab",
+                        "on-background": "#ebe2cd",
+                        "outline": "#99907e",
+                        "on-secondary-container": "#b2b6db",
+                        "secondary": "#c0c4ea",
+                        "surface-tint": "#e6c364",
+                        "tertiary-container": "#9ba8eb",
+                        "primary-fixed": "#ffe08f",
+                        "cream-white": "#F5ECD7",
+                        "background": "#171307",
+                        "primary-fixed-dim": "#e6c364",
+                        "secondary-fixed": "#dee0ff",
+                        "surface-container-highest": "#393526",
+                        "surface-dark": "#0D1336",
+                        "on-tertiary-container": "#2e3b77",
+                        "tertiary": "#b9c4ff",
+                        "deep-navy": "#0A0F2C",
+                        "surface-container-lowest": "#110e04",
+                        "on-primary-fixed": "#241a00",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#404564",
+                        "on-primary-fixed-variant": "#584400",
+                        "surface-dim": "#171307"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-padding": "120px",
+                        "container-max": "1200px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "stack-lg": "64px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["EB Garamond"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["EB Garamond"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["EB Garamond"],
+                        "headline-md": ["EB Garamond"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-surface selection:bg-rich-gold selection:text-deep-navy">
+<!-- Atmosphere Layer -->
+<div class="fixed inset-0 atmosphere-overlay pointer-events-none z-[-1]"></div>
+<!-- TopNavBar -->
+<header class="bg-deep-navy dark:bg-deep-navy shadow-lg shadow-gold-glow docked full-width top-0 sticky z-50 border-b border-rich-gold/10 h-20">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-section-padding max-w-container-max mx-auto h-full">
+<a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity"><img src="https://lh3.googleusercontent.com/aida/AP1WRLsVFoK8O6V2p9XdOQChmeGsje1CwQRLTyk3iT7Y24eTvvkplr1htBtiUYXeVD8B1pwlt2GusjjxKoqvvYp3q9Z9GOgtbuRp4TDBwd7vJwAkv2VNPt_Fq-QSG8xESLBKSIOy77Rrb48Yvew8cMwkBCayCyicqpBN7zqFkPNpkimx4PkATAfwdsvvLbx3QP3HYslo-gUs2TZjFMZJoKOzyIk06qxDDAAn8YpqAUlvIHHs4XTbyyyERlQ4jqOg" alt="Desi Swad Logo" class="h-10 w-auto"/><span class="text-headline-md font-headline-md text-primary dark:text-primary tracking-tight">Desi Swad</span></a>
+<div class="hidden md:flex items-center gap-stack-md">
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300" href="index.html">Home</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md" href="about.html">About</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300" href="menu.html">Menu</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300" href="order.html">Order Now</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300" href="contact.html">Contact</a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[60vh] flex items-center justify-center pt-stack-lg pb-stack-lg overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-deep-navy/80 to-background/100 z-10"></div>
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover opacity-30" src="https://lh3.googleusercontent.com/aida/AP1WRLuJdy6UNg-qh8LxWxAeX2ku6rM_wuc2BF7Vkkoe7hnbIcPz2fElBDnn30a1DYOkzn90HFIqSwiw87L_Uzvr1Y0nig-weKlE7Q7MG2LNdhmpp1msR04Wfu0dh0fgMYE8Yz0Qr_n-1Nfr47s7yrbQegMdkrvD2hzKFzYL3WJBUNfaaIjgGqwGzhz6xYcfnSqS9pJlB1_9rFf64xocAd6AV79e7xVcObAjVZs3ISHo4fDqzYd1LRl1DadCFkI6"/>
+</div>
+<div class="relative z-20 text-center px-margin-mobile reveal">
+<span class="font-label-md text-primary tracking-[0.3em] uppercase mb-stack-sm block">Established in Southall</span>
+<h1 class="font-display-lg text-display-lg md:text-display-lg text-cream-white mb-stack-md">About Desi Swad</h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant max-w-2xl mx-auto italic">
+                    "Southall's home of authentic Indian street food."
+                </p>
+</div>
+</section>
+<!-- Our Story -->
+<section class="py-section-padding px-margin-mobile max-w-container-max mx-auto">
+<div class="grid md:grid-cols-2 gap-stack-lg items-center">
+<div class="reveal">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-stack-md">Our Story</h2>
+<div class="space-y-stack-md font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<p>
+                            Desi Swad wasn't just born out of a recipe book; it was born from the vibrant, bustling streets of Southall. Rooted in the rich Punjabi heritage that flows through King Street, we set out to capture the soulful essence of authentic Indian street food.
+                        </p>
+<p>
+                            Every spice blend is toasted in-house, every tandoor is fired daily, and every ingredient is sourced from local suppliers who share our commitment to freshness. We believe that food is the heartbeat of a community, and our kitchen is where that heart beats loudest.
+                        </p>
+<p>
+                            Whether you're grabbing a quick bite on your lunch break or celebrating a milestone with family, we welcome you with the same warmth you'd find in a traditional Punjabi home. Authentic flavors, modern presentation, and timeless hospitality.
+                        </p>
+</div>
+</div>
+<div class="relative reveal" style="animation-delay: 0.2s;">
+<div class="aspect-[4/5] overflow-hidden border border-rich-gold/20 rounded-lg">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000" data-alt="A cinematic, high-contrast photograph of a traditional Indian kitchen setting. The scene features a stone mortar and pestle filled with colorful whole spices like turmeric, cardamom, and chili. Warm golden light spills from the side, creating long shadows and highlighting the rich textures of the weathered wooden table. The atmosphere is soulful and authentic, mirroring the heritage of Punjabi street food." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCdnSNTKaGjqaxH54H4degq1fMIiC4FTK7lpwFtnWbAtb4KaiFOLD-nfAnmzrqce0VM485ofBEIYkKZl8w8l6qnqdslar1gEy-TwlEKMPE-yugZhoZDwKhGcsfVB28JCLg9kql4O3-no_WeWPE3aGd4MyEp-S4TIV3TXfcDc_YFlMZ8PzE9k6WEwnrF85HM2RNX7tnGBkFIKvei_OdwsiVUIH_m15Z73lV8CPSJREHM_a9fsjbwP5oNySitAuKBOYJkmu_lnnQalmd"/>
+</div>
+<div class="absolute -bottom-6 -left-6 bg-surface-dark border border-rich-gold/30 p-stack-md hidden md:block">
+<span class="font-headline-md text-primary block italic">"The True Taste of Punjab"</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Values Strip -->
+<section class="bg-surface-container-low py-stack-lg">
+<div class="max-w-container-max mx-auto px-margin-mobile">
+<div class="grid md:grid-cols-3 gap-stack-lg">
+<div class="text-center group reveal">
+<div class="mb-stack-sm inline-flex items-center justify-center w-16 h-16 rounded-full border border-rich-gold/20 text-primary group-hover:bg-rich-gold group-hover:text-deep-navy transition-all duration-500">
+<span class="material-symbols-outlined text-[32px]">eco</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Fresh Daily</h3>
+<p class="text-on-surface-variant">No frozen shortcuts. We prep our masalas and dough fresh every single morning.</p>
+</div>
+<div class="text-center group reveal" style="animation-delay: 0.1s;">
+<div class="mb-stack-sm inline-flex items-center justify-center w-16 h-16 rounded-full border border-rich-gold/20 text-primary group-hover:bg-rich-gold group-hover:text-deep-navy transition-all duration-500">
+<span class="material-symbols-outlined text-[32px]">groups</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Community First</h3>
+<p class="text-on-surface-variant">Southall is our home. We support local growers and feed the spirit of our neighborhood.</p>
+</div>
+<div class="text-center group reveal" style="animation-delay: 0.2s;">
+<div class="mb-stack-sm inline-flex items-center justify-center w-16 h-16 rounded-full border border-rich-gold/20 text-primary group-hover:bg-rich-gold group-hover:text-deep-navy transition-all duration-500">
+<span class="material-symbols-outlined text-[32px]">restaurant</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Bold Flavours</h3>
+<p class="text-on-surface-variant">Unapologetic, vibrant spices that transport you straight to the streets of Amritsar.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Royal Divider -->
+<div class="max-w-container-max mx-auto px-margin-mobile">
+<div class="royal-divider"></div>
+</div>
+<!-- Why Choose Us Grid -->
+<section class="py-section-padding px-margin-mobile max-w-container-max mx-auto">
+<div class="text-center mb-stack-lg reveal">
+<h2 class="font-headline-lg text-headline-lg text-cream-white">Why Desi Swad?</h2>
+<div class="w-24 h-1 bg-rich-gold mx-auto mt-stack-sm"></div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-2 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-dark border border-rich-gold/10 p-stack-lg glow-on-hover transition-all duration-300 reveal">
+<div class="flex items-start gap-stack-md">
+<span class="material-symbols-outlined text-primary text-4xl">verified</span>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary mb-2">5-Star Hygiene</h4>
+<p class="text-on-surface-variant">We maintain the highest standards of cleanliness and food safety, consistently rated 5 stars by local authorities.</p>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-dark border border-rich-gold/10 p-stack-lg glow-on-hover transition-all duration-300 reveal" style="animation-delay: 0.1s;">
+<div class="flex items-start gap-stack-md">
+<span class="material-symbols-outlined text-primary text-4xl">delivery_dining</span>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary mb-2">Premium Delivery</h4>
+<p class="text-on-surface-variant">Enjoy our flavours at home. Order on <a href="https://www.just-eat.co.uk/restaurants-desi-swad-norwood-green/menu" target="_blank" rel="noopener" class="text-primary hover:underline">Just Eat</a> or <a href="https://deliveroo.co.uk/menu/london/norwood-green/desi-swad-southall" target="_blank" rel="noopener" class="text-primary hover:underline">Deliveroo</a> for rapid, fresh delivery.</p>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-dark border border-rich-gold/10 p-stack-lg glow-on-hover transition-all duration-300 reveal" style="animation-delay: 0.2s;">
+<div class="flex items-start gap-stack-md">
+<span class="material-symbols-outlined text-primary text-4xl">celebration</span>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary mb-2">Full-Service Catering</h4>
+<p class="text-on-surface-variant">From intimate gatherings to grand weddings, we provide bespoke catering services tailored to your vision.</p>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-dark border border-rich-gold/10 p-stack-lg glow-on-hover transition-all duration-300 reveal" style="animation-delay: 0.3s;">
+<div class="flex items-start gap-stack-md">
+<span class="material-symbols-outlined text-primary text-4xl">schedule</span>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary mb-2">7 Days Open</h4>
+<p class="text-on-surface-variant">Craving strikes anytime. We are open from 12pm to 11pm every single day of the week, including holidays.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Catering CTA Section -->
+<section class="relative py-section-padding bg-surface-container-highest overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<img alt="" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida/AP1WRLuJdy6UNg-qh8LxWxAeX2ku6rM_wuc2BF7Vkkoe7hnbIcPz2fElBDnn30a1DYOkzn90HFIqSwiw87L_Uzvr1Y0nig-weKlE7Q7MG2LNdhmpp1msR04Wfu0dh0fgMYE8Yz0Qr_n-1Nfr47s7yrbQegMdkrvD2hzKFzYL3WJBUNfaaIjgGqwGzhz6xYcfnSqS9pJlB1_9rFf64xocAd6AV79e7xVcObAjVZs3ISHo4fDqzYd1LRl1DadCFkI6"/>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto text-center px-margin-mobile reveal">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-stack-md">Planning a wedding or a special event?</h2>
+<p class="font-body-lg text-body-lg text-cream-white mb-stack-lg max-w-2xl mx-auto">
+                    Let Desi Swad bring the authentic taste of Southall to your celebration. Our catering team specializes in creating memorable dining experiences for events of all sizes.
+                </p>
+<a class="inline-block px-10 py-4 bg-primary text-on-primary font-label-md uppercase tracking-widest gold-shimmer transition-transform active:scale-95" href="contact.html">
+                    Get in Touch
+                </a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-deep-navy dark:bg-deep-navy border-t border-rich-gold/20 py-stack-lg w-full">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-section-padding flex flex-col md:flex-row justify-between items-center gap-stack-md">
+<div class="text-center md:text-left">
+<div class="text-headline-md font-headline-md text-primary dark:text-primary mb-2">Desi Swad</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs">
+                    © 2024 Desi Swad. 34 King Street, Southall, UB2 4DB. Open Mon-Sun 12pm-11pm. Food Hygiene Rating 5.
+                </p>
+</div>
+<div class="flex gap-stack-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="https://www.just-eat.co.uk/restaurants-desi-swad-norwood-green/menu" target="_blank" rel="noopener">Just Eat</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="https://deliveroo.co.uk/menu/london/norwood-green/desi-swad-southall" target="_blank" rel="noopener">Deliveroo</a>
+</div>
+<div class="flex gap-4">
+<button class="p-2 border border-rich-gold/20 text-primary hover:bg-rich-gold/10 transition-colors">
+<span class="material-symbols-outlined">face_nod</span>
+</button>
+<button class="p-2 border border-rich-gold/20 text-primary hover:bg-rich-gold/10 transition-colors">
+<span class="material-symbols-outlined">photo_camera</span>
+</button>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth scroll reveal effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            reveals.forEach(el => {
+                el.style.opacity = "0";
+                el.style.transform = "translateY(20px)";
+                el.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+                observer.observe(el);
+            });
+        });
+
+        // Parallax and atmospheric micro-interactions
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const atmosphere = document.querySelector('.atmosphere-overlay');
+            if(atmosphere) {
+                atmosphere.style.transform = `translateY(${scrolled * 0.15}px)`;
+            }
+        });
+    </script>
+<script>
+(function(){
+  const btn = document.querySelector('button.md\\:hidden');
+  const menu = document.querySelector('.hidden.md\\:flex');
+  if(!btn || !menu) return;
+  btn.addEventListener('click', function(){
+    if(menu.classList.contains('hidden')){
+      menu.classList.remove('hidden');
+      menu.classList.add('flex','flex-col','absolute','top-20','left-0','w-full','bg-deep-navy','p-6','gap-4','z-50','border-b','border-rich-gold/20');
+    } else {
+      menu.classList.add('hidden');
+      menu.classList.remove('flex','flex-col','absolute','top-20','left-0','w-full','bg-deep-navy','p-6','gap-4','z-50','border-b','border-rich-gold/20');
+    }
+  });
+})();
+</script>
+</body></html>
+
+
